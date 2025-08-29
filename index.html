@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Adomere</title>
+</head>
+<body>
+
+<div id="app">
+    <div id="task-list" class="task-list" ondrop="drop(event)" ondragover="allowDrop(event)">
+        <h2>Adomere: Modern Task List</h2>
+        <ul id="tasks">
+            <!-- Tasks will be added dynamically using JavaScript -->
+        </ul>
+    </div>
+
+    <div id="add-task">
+        <h2>Add Task</h2>
+        <input type="text" id="task-name" placeholder="Task name">
+        <select id="priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select>
+        <input type="date" id="due-date">
+        <button onclick="addTask()">Add Task</button>
+    </div>
+</div>
+
+<!-- Task Details Modal -->
+<div id="task-details-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Task Details</h2>
+        <div id="modal-content"></div>
+    </div>
+</div>
+
+<!-- Task Removal Confirmation Modal -->
+<div id="remove-task-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeRemoveModal()">&times;</span>
+        <h2>Confirm Removal</h2>
+        <p>Are you sure you want to remove this task?</p>
+        <button onclick="removeTaskConfirmed()">Remove Task</button>
+    </div>
+</div>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
